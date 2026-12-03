@@ -1,0 +1,39 @@
+docker --version
+
+docker pull nginx:alpine
+
+docker images
+
+docker run -d --name mycontainer -p 8080:80 nginx:alpine
+
+docker ps
+
+docker stop mycontainer
+
+docker ps -a
+
+docker start mycontainer
+
+docker ps
+
+docker restart mycontainer
+
+docker stop mycontainer
+
+docker rm mycontainer
+
+docker ps -a
+
+docker images
+
+docker image inspect nginx:alpine
+
+docker tag nginx:alpine mynginx:v1
+
+docker images
+
+docker rmi mynginx:v1
+
+docker rmi nginx:alpine
+
+docker images

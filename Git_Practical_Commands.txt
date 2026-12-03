@@ -1,0 +1,100 @@
+GIT PRACTICAL: CREATE BRANCHES, MERGE AND RESOLVE MERGE CONFLICT
+
+IMPORTANT: - Install Git for Windows first:
+https://git-scm.com/downloads/win - Open Git Bash. - Run these commands
+ONE BY ONE in the same Git Bash window. - Replace the email below with
+your own email address. - These commands create the project folder and
+file automatically.
+
+1. CHECK GIT INSTALLATION
+
+git –version
+
+2. CREATE PROJECT FOLDER AND OPEN IT
+
+mkdir ~/GitPractical cd ~/GitPractical
+
+3. CONFIGURE GIT
+
+git config –global user.name “Pratik Bugade” git config –global
+user.email “your-email@gmail.com”
+
+4. INITIALIZE REPOSITORY
+
+git init
+
+5. CREATE FIRST FILE
+
+echo “Hello Git” > index.txt
+
+6. ADD AND COMMIT FIRST FILE
+
+git add . git commit -m “First commit”
+
+7. CREATE FEATURE BRANCH
+
+git branch feature git branch
+
+8. SWITCH TO FEATURE BRANCH
+
+git checkout feature
+
+9. CHANGE FILE IN FEATURE BRANCH
+
+echo “Hello Git Feature Branch” > index.txt git add . git commit -m
+“Feature update”
+
+10. SWITCH TO MASTER BRANCH
+
+git checkout master
+
+11. MERGE FEATURE BRANCH INTO MASTER
+
+git merge feature
+
+12. CREATE SECOND BRANCH
+
+git checkout -b branch2
+
+13. CHANGE FILE IN BRANCH2
+
+echo “Hello from Branch 2” > index.txt git add . git commit -m “Branch2
+update”
+
+14. SWITCH BACK TO MASTER
+
+git checkout master
+
+15. CHANGE THE SAME FILE IN MASTER
+
+echo “Hello from Master” > index.txt git add . git commit -m “Master
+update”
+
+16. CREATE MERGE CONFLICT
+
+git merge branch2
+
+EXPECTED: Git reports a conflict in index.txt. This is intentional.
+
+17. RESOLVE THE CONFLICT
+
+Open index.txt in Notepad or VS Code. Delete all conflict-marker lines
+and replace the complete file content with:
+
+Hello from Master and Branch 2
+
+Save the file.
+
+18. COMPLETE THE MERGE
+
+git add index.txt git commit -m “Conflict resolved”
+
+19. VERIFY THE PRACTICAL
+
+git branch git status git log –oneline –graph –all
+
+EXPECTED FINAL STATUS: On branch master nothing to commit, working tree
+clean
+
+PRACTICAL RESULT: Successfully created Git branches, performed a merge
+operation, generated a merge conflict, and resolved the conflict.
