@@ -1,0 +1,35 @@
+# 1. Go to Desktop
+cd OneDrive\Desktop
+
+# 2. Create project folder
+mkdir DockerPractical
+
+# 3. Enter folder
+cd DockerPractical
+
+# 4. Create Python file
+Set-Content app.py 'print("Hello! Welcome to Docker")'
+Add-Content app.py 'print("My First Docker Application")'
+
+# 5. Create Dockerfile
+@"
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py .
+CMD ["python", "app.py"]
+"@ | Set-Content Dockerfile
+
+# 6. Check files
+dir
+
+# 7. Build Docker image
+docker build -t myapp .
+
+# 8. Check Docker images
+docker images
+
+# 9. Run Docker container
+docker run myapp
+
+# 10. Check containers
+docker ps -a

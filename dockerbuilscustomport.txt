@@ -1,0 +1,56 @@
+# 1. Go to Desktop
+cd OneDrive\Desktop
+
+# 2. Create project folder
+mkdir DockerPortPractical
+
+# 3. Enter project folder
+cd DockerPortPractical
+
+# 4. Create Python application
+Set-Content app.py 'from http.server import HTTPServer, BaseHTTPRequestHandler'
+Add-Content app.py 'class MyHandler(BaseHTTPRequestHandler):'
+Add-Content app.py '    def do_GET(self):'
+Add-Content app.py '        self.send_response(200)'
+Add-Content app.py '        self.end_headers()'
+Add-Content app.py '        self.wfile.write(b"Hello! Docker Custom Port Working")'
+Add-Content app.py 'HTTPServer(("0.0.0.0", 8000), MyHandler).serve_forever()'
+
+# 5. Create Dockerfile
+@"
+FROM python:3.12-slim
+WORKDIR /app
+COPY app.py .
+EXPOSE 8000
+CMD ["python", "app.py"]
+"@ | Set-Content Dockerfile
+
+# 6. Check files
+dir
+
+# 7. Build Docker image
+docker build -t myapp .
+
+# 8. Tag Docker image
+docker tag myapp myapp:v1
+
+# 9. Check Docker images
+docker images
+
+# 10. Run container using custom port
+docker run -d -p 8080:8000 --name mycontainer myapp:v1
+
+# 11. Check running container
+docker ps
+
+# 12. Test application
+curl http://localhost:8080
+
+# 13. Check all containers
+docker ps -a
+
+# 14. Stop container
+docker stop mycontainer
+
+# 15. Remove container
+docker rm mycontainer
